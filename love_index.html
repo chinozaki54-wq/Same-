@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ပြန်တွဲကြမလား ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;padding:18px;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#ffd1df,#ff9fbd,#ffe8ef)}
+.card{width:min(100%,390px);padding:28px 20px;background:white;border-radius:28px;text-align:center;box-shadow:0 15px 45px #b83d6c33;position:relative;z-index:2;min-height:390px}
+.heart{font-size:62px;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.17)}}h1{color:#ed4d83;font-size:25px}p{color:#777;line-height:1.8}
+.buttons{min-height:125px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{color:white;background:#f04e86}.secondary{color:#555;background:#eee}
+#noBtn{position:relative}#result{color:#e9437c;font-size:20px;font-weight:bold;min-height:58px;margin-top:12px}
+.float{position:fixed;bottom:-35px;pointer-events:none;z-index:1;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+.hidden{display:none!important}.small-note{font-size:12px;color:#aaa}
+</style></head><body>
+<main class="card"><div class="heart" id="mainHeart">❤️</div>
+<section id="first"><h1>ပြန်တွဲကြမလားဟင် 🥺</h1><p>မင်းနဲ့အတူရှိခဲ့တဲ့ အချိန်လေးတွေကို<br>သတိရနေတယ် 💗</p>
+<div class="buttons"><button class="primary" id="yesBtn">ပြန်တွဲကြမယ် ❤️</button><button class="secondary" id="noBtn">မတွဲတော့ဘူး 💔</button></div><p class="small-note">တစ်ခုခုကို ရွေးကြည့်နော် 😊</p></section>
+<section id="second" class="hidden"><h1>တကယ်ပြန်တွဲကြမယ်နော်? 🥹</h1><p>ငါတို့နှစ်ယောက် ပြန်စကြရအောင်နော် 💞</p><div class="buttons"><button class="primary" id="againBtn">ပြန်တွဲကြမယ် ❤️</button></div></section>
+<section id="third" class="hidden"><h1>အခု ပျော်လားဟင်? 🥺</h1><p>မင်းပျော်နေရင် ကိုယ်လည်း ပျော်ပါတယ် 💗</p><div class="buttons"><button class="secondary" id="sadBtn">မပျော်ဘူး 🥺</button><button class="primary" id="happyBtn">ပျော်တယ် 😍</button></div></section>
+<div id="result" aria-live="polite"></div></main>
+<script>
+const first=document.getElementById('first'),second=document.getElementById('second'),third=document.getElementById('third'),result=document.getElementById('result');
+function runAway(b){b.style.position='fixed';const m=12,x=Math.max(m,innerWidth-b.offsetWidth-m),y=Math.max(m,innerHeight-b.offsetHeight-m);b.style.left=(m+Math.random()*(x-m))+'px';b.style.top=(m+Math.random()*(y-m))+'px'}
+const no=document.getElementById('noBtn');no.addEventListener('pointerenter',()=>runAway(no));no.addEventListener('touchstart',e=>{e.preventDefault();runAway(no)},{passive:false});
+document.getElementById('yesBtn').onclick=()=>{first.classList.add('hidden');second.classList.remove('hidden');result.textContent='တကယ်လားဟင်? ❤️'};
+let count=0;document.getElementById('againBtn').onclick=e=>{count++;e.currentTarget.style.transform='scale('+Math.max(.55,1-count*.12)+')';if(count>=3){second.classList.add('hidden');third.classList.remove('hidden');result.textContent='နောက်ဆုံးတစ်ခုလေး မေးမယ်နော် 💕'}else result.textContent=count===1?'သေချာလားဟင် 🥰':'တကယ်သေချာပြီလား 🥹'};
+const sad=document.getElementById('sadBtn');sad.addEventListener('pointerenter',()=>runAway(sad));sad.addEventListener('touchstart',e=>{e.preventDefault();runAway(sad)},{passive:false});
+document.getElementById('happyBtn').onclick=()=>{third.classList.add('hidden');document.getElementById('mainHeart').textContent='💖';result.innerHTML='Yayyyy! ပျော်တယ်ဆိုလို့ ဝမ်းသာလိုက်တာ 😍<br>အမြဲပျော်ရွှင်ပါစေနော် 💗';for(let i=0;i<35;i++)heart()};
+function heart(){const e=document.createElement('span');e.className='float';e.textContent=['💗','💕','❤️','✨'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*24)+'px';e.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),7500)}
+setInterval(heart,650);
+</script></body></html>
